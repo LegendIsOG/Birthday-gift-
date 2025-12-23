@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose Your Gift</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #d96bb6, #4fa3d1);
+      color: #ffffff;
+      overflow: hidden; background-attachment: fixed;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    p.subtitle {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 40px;
+    }
+
+    .gifts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+
+    .gift-card {
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px 25px;
+      cursor: pointer;
+      transition: 0.4s ease;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    .gift-card:hover {
+      transform: translateY(-12px) scale(1.04);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+    }
+
+    .gift-icon { font-size: 3rem; margin-bottom: 20px; }
+    .gift-title { font-size: 1.3rem; font-weight: 600; margin-bottom: 10px; }
+    .gift-label { background: rgba(255,255,255,0.25); padding: 8px 18px; border-radius: 30px; font-size: 0.95rem; }
+
+    .message-screen { display: none; }
+
+    .message-box {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(14px);
+      padding: 60px 30px;
+      border-radius: 25px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.45);
+      max-width: 700px;
+      margin: auto;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      font-size: 1.25rem;
+      line-height: 1.8;
+      animation: fadeIn 1s ease;
+    }
+
+    .slide.active { display: block; }
+
+    .back-btn {
+      margin-top: 30px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #ff4fd8, #4db8ff);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s ease;
+    }
+
+    .back-btn:hover { transform: translateY(-3px); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: white;
+      top: -10px;
+      animation: fall 4s linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+  /* Dim overlay */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.25);
+      pointer-events: none;
+    }
+
+    /* Star shapes */
+    .star {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(45deg, #ffffff, #bfe6ff);
+      clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+      opacity: 0.6;
+      animation: twinkle 5s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%,100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.3); }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="star" style="top:10%; left:15%"></div>
+  <div class="star" style="top:25%; left:70%"></div>
+  <div class="star" style="top:60%; left:20%"></div>
+  <div class="star" style="top:75%; left:80%"></div>
+  <div class="star" style="top:40%; left:45%"></div>
+
+  <audio id="clickSound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+
+  <div class="container" id="home">
+    <h1>Choose Your Gift</h1>
+    <p class="subtitle">A surprise made specially for Taha 💙💖</p>
+
+    <div class="gifts">
+      <div class="gift-card" onclick="openGift()">
+        <div class="gift-icon">🎁</div>
+        <div class="gift-title">Mystery Box</div>
+        <div class="gift-label">Choose your gift</div>
+      </div>
+      <div class="gift-card" onclick="openGift()">
+        <div class="gift-icon">🎉</div>
+        <div class="gift-title">Celebration Pack</div>
+        <div class="gift-label">Choose your gift</div>
+      </div>
+      <div class="gift-card" onclick="openGift()">
+        <div class="gift-icon">⭐</div>
+        <div class="gift-title">Special Surprise</div>
+        <div class="gift-label">Choose your gift</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container message-screen" id="messageScreen">
+    <div class="message-box">
+      <h2>Happy Birthday Taha 🎂</h2>
+      <div class="slide active">May your day be filled with smiles, laughter, and unforgettable moments.</div>
+      <div class="slide">You’re growing stronger, smarter, and more amazing with every year.</div>
+      <div class="slide">Never stop dreaming big — your future is bright and full of possibilities.</div>
+      <div class="slide">Today is all about you, Taha. Enjoy every second of it 💖</div>
+      <button class="back-btn" onclick="goBack()">Choose Again</button>
+    </div>
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    let slides;
+
+    function openGift() {
+      document.getElementById('clickSound').play();
+      document.getElementById('home').style.display = 'none';
+      document.getElementById('messageScreen').style.display = 'block';
+      slides = document.querySelectorAll('.slide');
+      startSlideshow();
+      launchConfetti();
+    }
+
+    function startSlideshow() {
+      slides.forEach(s => s.classList.remove('active'));
+      slides[0].classList.add('active');
+      currentSlide = 0;
+      setInterval(() => {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+      }, 4000);
+    }
+
+    function goBack() {
+      document.getElementById('messageScreen').style.display = 'none';
+      document.getElementById('home').style.display = 'block';
+      document.querySelectorAll('.confetti').forEach(c => c.remove());
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 80; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.animationDelay = Math.random() * 3 + 's';
+        confetti.style.background = Math.random() > 0.5 ? '#ff77c8' : '#6ec6ff';
+        document.body.appendChild(confetti);
+      }
+    }
+  </script>
+</body>
+</html>
